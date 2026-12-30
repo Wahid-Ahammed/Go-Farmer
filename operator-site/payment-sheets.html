@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment sheets | Go-Khamar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<!--
+  HOW THIS PAGE IS BUILT (same for every page)
+    1. The header and the footer are EMPTY boxes here. header.js and footer.js fill them.
+    2. <main> holds the content of this page. Boxes with an id are filled by this page's script.
+    3. The shared scripts load first, then the script of this page (see the end of the file).
+-->
+<body data-page="sheets">
+
+<!-- COMMON HEADER: built by assets/js/header.js (same on every page) -->
+<div id="site-header"></div>
+
+<main class="container">
+  <section class="view">
+    <!-- 1. Title, week choice and the "Mark all" button -->
+    <div class="page-head">
+      <div><h1>Payment sheets</h1><p class="muted" id="sheet-sub"></p></div>
+      <div class="row">
+        <label class="sr-only" for="sheet-week">Week</label>
+        <select id="sheet-week" class="week-select"></select>
+        <button class="btn btn-primary" type="button" id="pay-all" data-action="pay-all">Mark all as paid</button>
+      </div>
+    </div>
+
+    <!-- 2. Four cards (filled by payment-sheets.js) -->
+    <div class="grid-4" id="sheet-cards"></div>
+
+    <div class="alert info">Payments are dummy transactions. No real money moves.</div>
+
+    <!-- 3. The weekly sheets: one row for each farmer -->
+    <div class="card">
+      <h2 class="card-title">Weekly sheets</h2>
+      <div id="sheet-table"></div>
+      <p class="muted" id="sheet-note" style="margin-top:12px"></p>
+    </div>
+  </section>
+</main>
+
+<!-- COMMON FOOTER: built by assets/js/footer.js (same on every page) -->
+<div id="site-footer"></div>
+
+<!-- CONFIRM POPUP (belongs to this page) -->
+<div class="modal" id="pay-modal" role="dialog" aria-modal="true" aria-labelledby="pay-title" hidden>
+  <div class="modal-bg" data-action="close-pay"></div>
+  <div class="modal-box">
+    <h2 id="pay-title">Mark as paid?</h2>
+    <div class="summary" id="pay-summary"></div>
+    <p class="muted">This is a dummy transaction. No real money moves. Any advance is taken off the amount.</p>
+    <div class="modal-actions">
+      <button class="btn btn-neutral" type="button" data-action="close-pay">Cancel</button>
+      <button class="btn btn-primary" type="button" data-action="confirm-pay" id="pay-confirm">Confirm payment</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- Shared scripts. The ORDER matters: each file uses the ones above it. -->
+<script src="assets/js/helpers.js"></script>
+<script src="assets/js/rules.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/header.js"></script>
+<script src="assets/js/footer.js"></script>
+
+<!-- The script of THIS page only -->
+<script src="assets/js/pages/payment-sheets.js"></script>
+</body>
+</html>

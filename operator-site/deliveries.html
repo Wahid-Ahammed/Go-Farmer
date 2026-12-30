@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deliveries | Go-Khamar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<!--
+  HOW THIS PAGE IS BUILT (same for every page)
+    1. The header and the footer are EMPTY boxes here. header.js and footer.js fill them.
+    2. <main> holds the content of this page. Boxes with an id are filled by this page's script.
+    3. The shared scripts load first, then the script of this page (see the end of the file).
+-->
+<body data-page="deliveries">
+
+<!-- COMMON HEADER: built by assets/js/header.js (same on every page) -->
+<div id="site-header"></div>
+
+<main class="container">
+  <section class="view">
+    <div class="page-head">
+      <div><h1>Deliveries</h1><p class="muted">Collection Center 1</p></div>
+      <div class="row no-print"><label class="sr-only" for="dev-date">Date</label><input id="dev-date" type="date" style="width:170px"></div>
+    </div>
+
+    <div class="print-only"><h2>Go-Khamar &middot; Daily deliveries report</h2><p>Collection Center 1 &middot; <span id="print-date"></span> &middot; <span id="print-shift"></span></p></div>
+
+    <div class="grid-4" id="dev-summary"></div>
+
+    <div class="card">
+      <div class="row between no-print" style="margin-bottom:12px">
+        <div class="tabs" role="group" aria-label="Shift filter">
+          <button type="button" data-action="dev-tab" data-v="all">All</button>
+          <button type="button" data-action="dev-tab" data-v="morning">Morning</button>
+          <button type="button" data-action="dev-tab" data-v="evening">Evening</button>
+        </div>
+        <div class="row">
+          <input class="search" id="dev-search" type="search" placeholder="Search farmer name or ID" aria-label="Search farmer">
+          <button class="btn btn-outline" type="button" data-action="dev-pdf">Download PDF</button>
+        </div>
+      </div>
+      <div class="table-wrap" id="dev-table"></div>
+      <div class="pagination no-print" id="dev-pager"></div>
+    </div>
+  </section>
+</main>
+
+<!-- COMMON FOOTER: built by assets/js/footer.js (same on every page) -->
+<div id="site-footer"></div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- Shared scripts. The ORDER matters: each file uses the ones above it. -->
+<script src="assets/js/helpers.js"></script>
+<script src="assets/js/rules.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/header.js"></script>
+<script src="assets/js/footer.js"></script>
+
+<!-- The script of THIS page only -->
+<script src="assets/js/pages/deliveries.js"></script>
+</body>
+</html>

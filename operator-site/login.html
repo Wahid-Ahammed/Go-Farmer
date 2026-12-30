@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | Go-Khamar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<!--
+  HOW THIS PAGE IS BUILT (same for every page)
+    1. The header and the footer are EMPTY boxes here. header.js and footer.js fill them.
+    2. <main> holds the content of this page. Boxes with an id are filled by this page's script.
+    3. The shared scripts load first, then the script of this page (see the end of the file).
+-->
+<body data-page="login" data-public="true">
+
+<!-- COMMON HEADER: built by assets/js/header.js (same on every page) -->
+<div id="site-header"></div>
+
+<main class="container">
+  <section class="view">
+    <div class="auth-wrap"><div class="auth">
+      <div class="stack" style="gap:6px;text-align:center">
+        <h1>Sign in to Go-Khamar</h1>
+        <p class="muted" style="font-size:14px">One sign in for farmers, bulk buyers, collection center operators and admins.</p>
+      </div>
+      <form class="card stack" id="login-form" novalidate style="padding:28px">
+        <div class="field">
+          <label for="login-id">Email or phone number</label>
+          <input class="input-md" id="login-id" type="text" autocomplete="username" placeholder="Type anything">
+        </div>
+        <div class="field">
+          <label for="login-pw">Password</label>
+          <input class="input-md" id="login-pw" type="password" autocomplete="current-password" placeholder="Type anything">
+        </div>
+        <label class="check"><input type="checkbox" id="login-keep"> Keep me signed in on this device</label>
+        <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+        <p class="muted" style="text-align:center">Prototype: any email or phone and any password opens the operator portal.</p>
+      </form>
+    </div></div>
+  </section>
+</main>
+
+<!-- COMMON FOOTER: built by assets/js/footer.js (same on every page) -->
+<div id="site-footer"></div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- Shared scripts. The ORDER matters: each file uses the ones above it. -->
+<script src="assets/js/helpers.js"></script>
+<script src="assets/js/rules.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/header.js"></script>
+<script src="assets/js/footer.js"></script>
+
+<!-- The script of THIS page only -->
+<script src="assets/js/pages/login.js"></script>
+</body>
+</html>

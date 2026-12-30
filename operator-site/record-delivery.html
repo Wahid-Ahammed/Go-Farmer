@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Record delivery | Go-Khamar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<!--
+  HOW THIS PAGE IS BUILT (same for every page)
+    1. The header and the footer are EMPTY boxes here. header.js and footer.js fill them.
+    2. <main> holds the content of this page. Boxes with an id are filled by this page's script.
+    3. The shared scripts load first, then the script of this page (see the end of the file).
+-->
+<body data-page="record">
+
+<!-- COMMON HEADER: built by assets/js/header.js (same on every page) -->
+<div id="site-header"></div>
+
+<main class="container">
+  <section class="view">
+    <div class="page-head">
+      <div><h1>Record delivery</h1><p class="muted">Collection Center 1</p></div>
+      <div class="toggle" role="group" aria-label="Shift">
+        <button type="button" data-action="shift" data-v="morning" id="shift-morning">Morning</button>
+        <button type="button" data-action="shift" data-v="evening" id="shift-evening">Evening</button>
+      </div>
+    </div>
+
+    <div class="split">
+      <form class="card stack" id="rec-form" novalidate style="padding:24px">
+        <div class="form-grid">
+          <div class="field" id="f-farmer">
+            <label for="rec-farmer">Farmer (name or ID) <span class="req" aria-hidden="true">*</span></label>
+            <input class="input-md" id="rec-farmer" list="farmers-list" autocomplete="off" placeholder="Type to search, e.g. F-001">
+            <datalist id="farmers-list"></datalist>
+            <div class="error" id="err-farmer" role="alert"></div>
+          </div>
+          <div class="field"><label for="rec-date">Date</label><input class="input-md" id="rec-date" type="date"></div>
+        </div>
+        <div class="form-grid">
+          <div class="field" id="f-qty">
+            <label for="rec-qty">Quantity (L) <span class="req" aria-hidden="true">*</span></label>
+            <input class="input-lg" id="rec-qty" type="number" step="0.1" min="0" inputmode="decimal">
+            <div class="error" id="err-qty" role="alert"></div>
+          </div>
+          <div class="field" id="f-fat">
+            <label for="rec-fat">Fat (%) <span class="req" aria-hidden="true">*</span></label>
+            <input class="input-lg" id="rec-fat" type="number" step="0.1" min="0" inputmode="decimal">
+            <div class="error" id="err-fat" role="alert"></div>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary btn-lg" type="submit">Accept and save</button>
+          <button class="btn btn-danger btn-lg" type="button" data-action="open-reject">Reject</button>
+        </div>
+      </form>
+
+      <aside class="price-panel" aria-label="Live price">
+        <h3>Live price</h3>
+        <div class="line"><span>Rate per liter</span><strong id="lp-rate">&mdash;</strong></div>
+        <div class="amount-label">Amount</div>
+        <div class="amount" id="lp-amount">Tk 0.00</div>
+        <div class="muted" id="lp-formula">Enter quantity and fat %</div>
+        <div id="lp-msg"></div>
+      </aside>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Recent entries (today)</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Time</th><th>Farmer</th><th class="num">Liters</th><th class="num">Fat %</th><th class="num">Amount</th><th>Status</th></tr></thead>
+        <tbody id="recent-body"></tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Rate chart used for the price</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Fat percentage</th><th class="num">Rate per liter</th></tr></thead>
+        <tbody id="rate-body"></tbody>
+      </table></div>
+      <p class="muted" style="margin-top:12px">Demo rates. In the real site the Admin sets the rate chart (Member 1). Amount = liters &times; rate per liter.</p>
+    </div>
+  </section>
+</main>
+
+<!-- COMMON FOOTER: built by assets/js/footer.js (same on every page) -->
+<div id="site-footer"></div>
+
+<!-- REJECT MILK POPUP (belongs to this page) -->
+<div class="modal" id="reject-modal" role="dialog" aria-modal="true" aria-labelledby="reject-title" hidden>
+  <div class="modal-bg" data-action="close-modal"></div>
+  <form class="modal-box" id="reject-form" novalidate>
+    <h2 id="reject-title">Reject this milk?</h2>
+    <div class="summary" id="reject-summary"></div>
+    <div class="field" id="reject-reason-field">
+      <label for="reject-reason">Reason <span class="req" aria-hidden="true">*</span></label>
+      <select id="reject-reason" name="reason">
+        <option value="">Choose a reason</option>
+        <option>Low fat percentage</option>
+        <option>Sour or spoiled</option>
+        <option>Adulterated</option>
+        <option>Wrong temperature</option>
+        <option>Other</option>
+      </select>
+      <div class="error" id="reject-reason-error" role="alert"></div>
+    </div>
+    <div class="field">
+      <label for="reject-note">Note (optional)</label>
+      <textarea id="reject-note" name="note"></textarea>
+    </div>
+    <p class="muted">The farmer will see this reason in their delivery history.</p>
+    <div class="modal-actions">
+      <button class="btn btn-neutral" type="button" data-action="close-modal">Cancel</button>
+      <button class="btn btn-danger-fill" type="submit">Confirm reject</button>
+    </div>
+  </form>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- Shared scripts. The ORDER matters: each file uses the ones above it. -->
+<script src="assets/js/helpers.js"></script>
+<script src="assets/js/rules.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/header.js"></script>
+<script src="assets/js/footer.js"></script>
+
+<!-- The script of THIS page only -->
+<script src="assets/js/pages/record-delivery.js"></script>
+</body>
+</html>

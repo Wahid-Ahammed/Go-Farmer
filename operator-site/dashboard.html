@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Go-Khamar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<!--
+  HOW THIS PAGE IS BUILT (same for every page)
+    1. The header and the footer are EMPTY boxes here. header.js and footer.js fill them.
+    2. <main> holds the content of this page. Boxes with an id are filled by this page's script.
+    3. The shared scripts load first, then the script of this page (see the end of the file).
+-->
+<body data-page="dashboard">
+
+<!-- COMMON HEADER: built by assets/js/header.js (same on every page) -->
+<div id="site-header"></div>
+
+<main class="container">
+  <section class="view">
+    <div class="page-head">
+      <div><h1>Dashboard</h1><p class="muted" id="dash-sub"></p></div>
+      <a class="btn btn-primary" href="record-delivery.html">Record delivery</a>
+    </div>
+    <div class="grid-4" id="dash-stats"></div>
+    <div class="split">
+      <div class="card"><h2 class="card-title">Latest deliveries</h2><div id="dash-latest"></div></div>
+      <div class="card"><h2 class="card-title">Pending dispatch orders</h2><div id="dash-orders"></div></div>
+    </div>
+  </section>
+</main>
+
+<!-- COMMON FOOTER: built by assets/js/footer.js (same on every page) -->
+<div id="site-footer"></div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- Shared scripts. The ORDER matters: each file uses the ones above it. -->
+<script src="assets/js/helpers.js"></script>
+<script src="assets/js/rules.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/header.js"></script>
+<script src="assets/js/footer.js"></script>
+
+<!-- The script of THIS page only -->
+<script src="assets/js/pages/dashboard.js"></script>
+</body>
+</html>

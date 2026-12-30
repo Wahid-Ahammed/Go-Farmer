@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings | Go-Khamar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<!--
+  HOW THIS PAGE IS BUILT (same for every page)
+    1. The header and the footer are EMPTY boxes here. header.js and footer.js fill them.
+    2. <main> holds the content of this page. Boxes with an id are filled by this page's script.
+    3. The shared scripts load first, then the script of this page (see the end of the file).
+-->
+<body data-page="settings">
+
+<!-- COMMON HEADER: built by assets/js/header.js (same on every page) -->
+<div id="site-header"></div>
+
+<main class="container">
+  <section class="view">
+    <div class="page-head"><div><h1>Settings</h1><p class="muted">Your account details</p></div></div>
+    <div class="split">
+      <form class="card stack" id="profile-form" novalidate style="padding:24px">
+        <h2 class="card-title" style="margin:0">Profile</h2>
+        <div class="field" id="f-set-name"><label for="set-name">Full name <span class="req" aria-hidden="true">*</span></label><input id="set-name" type="text"><div class="error" id="err-set-name" role="alert"></div></div>
+        <div class="form-grid">
+          <div class="field" id="f-set-phone"><label for="set-phone">Phone number <span class="req" aria-hidden="true">*</span></label><input id="set-phone" type="text" inputmode="tel"><div class="error" id="err-set-phone" role="alert"></div></div>
+          <div class="field" id="f-set-email"><label for="set-email">Email address <span class="req" aria-hidden="true">*</span></label><input id="set-email" type="email"><div class="error" id="err-set-email" role="alert"></div></div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="set-role">Role</label><input id="set-role" type="text" value="Center Operator" readonly></div>
+          <div class="field"><label for="set-center">Collection center</label><input id="set-center" type="text" readonly></div>
+        </div>
+        <p class="muted">Your role and collection center are set by the Admin.</p>
+        <div class="row"><button class="btn btn-primary" type="submit">Save changes</button></div>
+      </form>
+
+      <form class="card stack" id="password-form" novalidate style="padding:24px">
+        <h2 class="card-title" style="margin:0">Change password</h2>
+        <div class="field" id="f-pw-current"><label for="pw-current">Current password <span class="req" aria-hidden="true">*</span></label><input id="pw-current" type="password" autocomplete="current-password"><div class="error" id="err-pw-current" role="alert"></div></div>
+        <div class="field" id="f-pw-new"><label for="pw-new">New password <span class="req" aria-hidden="true">*</span></label><input id="pw-new" type="password" autocomplete="new-password"><div class="muted">At least 8 characters.</div><div class="error" id="err-pw-new" role="alert"></div></div>
+        <div class="field" id="f-pw-confirm"><label for="pw-confirm">Confirm new password <span class="req" aria-hidden="true">*</span></label><input id="pw-confirm" type="password" autocomplete="new-password"><div class="error" id="err-pw-confirm" role="alert"></div></div>
+        <div class="row"><button class="btn btn-primary" type="submit">Update password</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- COMMON FOOTER: built by assets/js/footer.js (same on every page) -->
+<div id="site-footer"></div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- Shared scripts. The ORDER matters: each file uses the ones above it. -->
+<script src="assets/js/helpers.js"></script>
+<script src="assets/js/rules.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/header.js"></script>
+<script src="assets/js/footer.js"></script>
+
+<!-- The script of THIS page only -->
+<script src="assets/js/pages/settings.js"></script>
+</body>
+</html>

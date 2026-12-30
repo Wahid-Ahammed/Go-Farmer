@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports | Go-Khamar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<!--
+  HOW THIS PAGE IS BUILT (same for every page)
+    1. The header and the footer are EMPTY boxes here. header.js and footer.js fill them.
+    2. <main> holds the content of this page. Boxes with an id are filled by this page's script.
+    3. The shared scripts load first, then the script of this page (see the end of the file).
+-->
+<body data-page="reports">
+
+<!-- COMMON HEADER: built by assets/js/header.js (same on every page) -->
+<div id="site-header"></div>
+
+<main class="container">
+  <section class="view">
+    <!-- 1. Title and the Download PDF button -->
+    <div class="page-head">
+      <div><h1>Collection report</h1><p class="muted">Center-wise report for Collection Center 1</p></div>
+      <button class="btn btn-primary no-print" type="button" data-action="report-pdf">Download PDF</button>
+    </div>
+
+    <!-- The heading used only when printing -->
+    <div class="print-only"><h2>Go-Khamar &middot; Collection report</h2><p>Collection Center 1 &middot; <span id="print-period"></span></p></div>
+
+    <!-- 2. Choose the period -->
+    <div class="card no-print">
+      <div class="form-grid">
+        <div class="field"><label for="report-center">Collection center</label>
+          <select id="report-center" disabled><option>Collection Center 1</option></select>
+          <div class="muted">You can only see your own center.</div></div>
+        <div class="field"><label for="report-week">Period (Saturday to Friday)</label><select id="report-week"></select></div>
+      </div>
+    </div>
+
+    <!-- 3. Four cards and the daily table (filled by reports.js) -->
+    <div class="grid-4" id="report-cards"></div>
+    <div class="card">
+      <h2 class="card-title">Daily collection</h2>
+      <div id="report-table"></div>
+    </div>
+  </section>
+</main>
+
+<!-- COMMON FOOTER: built by assets/js/footer.js (same on every page) -->
+<div id="site-footer"></div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- Shared scripts. The ORDER matters: each file uses the ones above it. -->
+<script src="assets/js/helpers.js"></script>
+<script src="assets/js/rules.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/header.js"></script>
+<script src="assets/js/footer.js"></script>
+
+<!-- The script of THIS page only -->
+<script src="assets/js/pages/reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dispatch to buyers | Go-Khamar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<!--
+  HOW THIS PAGE IS BUILT (same for every page)
+    1. The header and the footer are EMPTY boxes here. header.js and footer.js fill them.
+    2. <main> holds the content of this page. Boxes with an id are filled by this page's script.
+    3. The shared scripts load first, then the script of this page (see the end of the file).
+-->
+<body data-page="dispatch">
+
+<!-- COMMON HEADER: built by assets/js/header.js (same on every page) -->
+<div id="site-header"></div>
+
+<main class="container">
+  <section class="view">
+    <div class="page-head"><div><h1>Dispatch to buyers</h1><p class="muted">Collection Center 1</p></div></div>
+    <div class="split">
+      <div class="card">
+        <div class="tabs" role="group" aria-label="Order status" style="margin-bottom:12px">
+          <button type="button" data-action="disp-tab" data-v="pending">Pending</button>
+          <button type="button" data-action="disp-tab" data-v="dispatched">Dispatched</button>
+          <button type="button" data-action="disp-tab" data-v="received">Confirmed</button>
+          <button type="button" data-action="disp-tab" data-v="all">All</button>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Order</th><th>Buyer</th><th class="num">Quantity</th><th>Pickup date</th><th>Status</th><th><span class="sr-only">Action</span></th></tr></thead>
+          <tbody id="disp-body"></tbody>
+        </table></div>
+      </div>
+      <div class="card stack" id="dispatch-panel"></div>
+    </div>
+  </section>
+</main>
+
+<!-- COMMON FOOTER: built by assets/js/footer.js (same on every page) -->
+<div id="site-footer"></div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- Shared scripts. The ORDER matters: each file uses the ones above it. -->
+<script src="assets/js/helpers.js"></script>
+<script src="assets/js/rules.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/header.js"></script>
+<script src="assets/js/footer.js"></script>
+
+<!-- The script of THIS page only -->
+<script src="assets/js/pages/dispatch.js"></script>
+</body>
+</html>
